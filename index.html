@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SketchMind — Sketch Classifier</title>
+  <link rel="stylesheet" href="style.css?v=7" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <div class="page-wrap">
+      <header class="hero-header">
+        <h1 class="hero-logo">Sketch<span class="logo-ai">Mind</span></h1>
+        <button id="resetAllBtn" class="btn-header-icon btn-reset-icon" type="button" title="Reset Model"
+          aria-label="Reset Model">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="layout">
+        <!-- Left Column: Classes Card + Bottom Add Class Row -->
+        <aside class="left-col">
+          <div class="card sidebar">
+            <span class="mini-label">CLASSES</span>
+            <div id="barsContainer" class="bars"></div>
+          </div>
+
+          <div class="card add-class-row">
+            <input id="newClassInput" type="text" placeholder="Add class..." maxlength="40" autocomplete="off" />
+            <button id="addClassBtn" class="btn btn-add-inline" type="button">+</button>
+          </div>
+        </aside>
+
+        <!-- Center: Drawing Canvas + Clean Guess Bar -->
+        <main class="center-col">
+          <div class="card canvas-card">
+            <canvas id="drawCanvas" width="680" height="460"></canvas>
+          </div>
+
+          <div class="card guess-card">
+            <div id="guessBarFill" class="guess-bar-fill">
+              <span id="topConf" class="guess-pct"></span>
+            </div>
+            <span id="topLabel" class="guess-bar-text placeholder">Draw to classify</span>
+          </div>
+        </main>
+
+        <!-- Right Action Rail: AI Vision + Actions -->
+        <aside class="right-rail">
+          <div id="visionCard" class="card vision-card">
+            <span class="mini-label">PREVIEW</span>
+            <canvas id="previewCanvas" width="144" height="144"></canvas>
+          </div>
+
+          <div id="galleryCard" class="card gallery-card">
+            <span id="samplesTitle" class="mini-label">SAMPLES · 0</span>
+            <div id="galleryGrid" class="gallery-grid"></div>
+          </div>
+
+          <div class="rail-actions">
+            <button id="clearBtn" class="btn btn-white btn-stack">Clear</button>
+            <button id="teachBtn" class="btn btn-orange btn-stack">Teach</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=7"></script>
+</body>
+
+</html>
